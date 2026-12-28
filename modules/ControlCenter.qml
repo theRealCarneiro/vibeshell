@@ -80,6 +80,7 @@ BarModule {
                             Icon {
                                 anchors.verticalCenter: parent.verticalCenter
                                 name: Battery.iconName
+                                glyph: Battery.glyph
                             }
 
                             StyledText {

@@ -10,10 +10,10 @@ Singleton {
             "system-shutdown-symbolic": "\u23fb",
             "package-x-generic-symbolic": "\uf187",
             "cpu-symbolic": "\uf2db",
-            "memory-symbolic": "\uf233",
+            "memory-symbolic": "\u25a4",
             "media-flash-symbolic": "\u21c4",
             "drive-removable-media-symbolic": "\uf1c0",
-            "drive-harddisk-symbolic": "\uf0a0",
+            "drive-harddisk-symbolic": "\u{1f5ab}",
             "network-transmit-receive-symbolic": "\u21c5",
 
             // rede
@@ -28,19 +28,6 @@ Singleton {
             "network-wireless-signal-none-symbolic": "\uf1eb",
             "bluetooth-active-symbolic": "\uf294",
             "bluetooth-disabled-symbolic": "\uf294",
-
-            // bateria (Font Awesome; carregando = raio)
-            "battery-full-symbolic": "\uf240",
-            "battery-good-symbolic": "\uf241",
-            "battery-medium-symbolic": "\uf242",
-            "battery-low-symbolic": "\uf243",
-            "battery-caution-symbolic": "\uf244",
-            "battery-full-charging-symbolic": "\uf0e7",
-            "battery-good-charging-symbolic": "\uf0e7",
-            "battery-medium-charging-symbolic": "\uf0e7",
-            "battery-low-charging-symbolic": "\uf0e7",
-            "battery-caution-charging-symbolic": "\uf0e7",
-            "battery-missing-symbolic": "\uf244",
 
             // áudio e tela
             "audio-volume-muted-symbolic": "\uf026",
@@ -70,6 +57,12 @@ Singleton {
             "weather-storm-symbolic": "\u26a1",
             "weather-severe-alert-symbolic": "\u26a0"
         })
+
+    // Material Design, de 10% a 100%, como na waybar.
+    readonly property var batteryLevels: ["\u{f007a}", "\u{f007b}", "\u{f007c}", "\u{f007d}", "\u{f007e}", "\u{f007f}", "\u{f0080}", "\u{f0081}", "\u{f0082}", "\u{f0079}"]
+    readonly property string batteryCharging: "\u{f0084}"
+    readonly property string batteryCritical: "\u{f0083}"
+    readonly property string batteryUnknown: "\u{f0091}"
 
     readonly property string chevronRight: "\uf460"
     readonly property string chevronDown: "\uf47c"

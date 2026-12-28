@@ -12,7 +12,7 @@ Item {
     property int size: 22
     property color color: Theme.fg
 
-    readonly property string glyph: Glyphs.get(name)
+    property string glyph: Glyphs.get(name)
 
     implicitWidth: glyph ? label.implicitWidth : size
     implicitHeight: glyph ? label.implicitHeight : size
