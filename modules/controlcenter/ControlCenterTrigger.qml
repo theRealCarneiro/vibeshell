@@ -11,20 +11,20 @@ Row {
     Icon {
         anchors.verticalCenter: parent.verticalCenter
         name: "system-shutdown-symbolic"
-        size: 24
+        size: 22
     }
 
     Icon {
         anchors.verticalCenter: parent.verticalCenter
         name: Wifi.iconName
-        size: 24
+        size: 22
         opacity: Wifi.enabled ? 1 : 0.4
     }
 
     Icon {
         anchors.verticalCenter: parent.verticalCenter
         name: parent.btPowered ? "bluetooth-active-symbolic" : "bluetooth-disabled-symbolic"
-        size: 24
+        size: 22
         opacity: parent.btPowered ? 1 : 0.4
     }
 
@@ -35,7 +35,7 @@ Row {
         Icon {
             anchors.verticalCenter: parent.verticalCenter
             name: Battery.iconName
-            size: 24
+            size: 22
         }
 
         StyledText {
