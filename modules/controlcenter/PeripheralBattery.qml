@@ -9,6 +9,9 @@ Item {
     id: root
 
     required property var device
+    // Na barra o clique é do módulo (abre o control center).
+    property bool interactive: true
+    property int fontSize: 22
 
     readonly property color tint: device.critical ? Theme.error : device.low ? Theme.warning : Theme.fg
 
@@ -40,7 +43,7 @@ Item {
             visible: text !== ""
             text: root.device.label
             color: root.tint
-            font.pixelSize: 22
+            font.pixelSize: root.fontSize
         }
     }
 
@@ -48,6 +51,7 @@ Item {
         id: mouse
 
         anchors.fill: parent
+        enabled: root.interactive
         hoverEnabled: true
         cursorShape: root.device.action ? Qt.PointingHandCursor : Qt.ArrowCursor
         onClicked: {
@@ -62,6 +66,6 @@ Item {
     Tooltip {
         target: root
         text: root.device.tooltip
-        hovered: mouse.containsMouse
+        hovered: root.interactive && mouse.containsMouse
     }
 }

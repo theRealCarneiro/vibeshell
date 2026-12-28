@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell.Bluetooth
+import qs
 import qs.components
 import qs.services
 
@@ -26,6 +27,19 @@ Row {
         name: parent.btPowered ? "bluetooth-active-symbolic" : "bluetooth-disabled-symbolic"
         size: 22
         opacity: parent.btPowered ? 1 : 0.4
+    }
+
+    Repeater {
+        model: Peripherals.devices
+
+        PeripheralBattery {
+            required property var modelData
+
+            anchors.verticalCenter: parent.verticalCenter
+            device: modelData
+            interactive: false
+            fontSize: Theme.fontSize
+        }
     }
 
     Row {
