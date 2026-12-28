@@ -35,7 +35,7 @@ BarModule {
                 id: widest
 
                 font: valueText.font
-                text: "100%"
+                text: "00%"
             }
         }
     }
@@ -45,7 +45,7 @@ BarModule {
 
     Row {
         anchors.verticalCenter: parent.verticalCenter
-        spacing: 16
+        spacing: 14
 
         Metric {
             iconName: "cpu-symbolic"
