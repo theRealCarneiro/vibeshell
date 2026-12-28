@@ -25,7 +25,7 @@ BarModule {
 
         StyledText {
             anchors.verticalCenter: parent.verticalCenter
-            width: Math.max(implicitWidth, 44)
+            width: Math.max(implicitWidth, 56)
             horizontalAlignment: Text.AlignRight
             text: parent.value
             opacity: 0.9
