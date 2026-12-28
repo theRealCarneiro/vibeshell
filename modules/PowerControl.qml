@@ -77,8 +77,10 @@ BarModule {
                         }
                     }
 
-                    Switch {
+                    ToggleSwitch {
                         checked: G15.gMode
+                        onColor: Theme.alpha(Theme.selectedFg, 0.35)
+                        interactive: false
                     }
                 }
 
@@ -296,31 +298,6 @@ BarModule {
             font.pixelSize: 16
             horizontalAlignment: Text.AlignRight
             Layout.preferredWidth: 48
-        }
-    }
-
-    // Interruptor só visual; o clique é do bloco inteiro.
-    component Switch: Rectangle {
-        property bool checked
-
-        implicitWidth: 46
-        implicitHeight: 26
-        radius: height / 2
-        color: checked ? Theme.alpha(Theme.selectedFg, 0.35) : Theme.alpha(Theme.fg, 0.15)
-
-        Rectangle {
-            x: parent.checked ? parent.width - width - 4 : 4
-            anchors.verticalCenter: parent.verticalCenter
-            width: 18
-            height: 18
-            radius: 9
-            color: Theme.fg
-
-            Behavior on x {
-                NumberAnimation {
-                    duration: 120
-                }
-            }
         }
     }
 }

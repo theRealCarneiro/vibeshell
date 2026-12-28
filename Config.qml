@@ -5,7 +5,7 @@ import Quickshell
 Singleton {
     readonly property var bar: ({
         height: 46,
-        left: ["quickStats", "g15"],
+        left: ["quickStats", "g15", "pantera"],
         center: ["workspaces"],
         right: ["tray", "clock", "controlCenter"]
     })
@@ -13,6 +13,13 @@ Singleton {
     // Dell G15 Power Control: precisa do daemon do g15pc rodando (socket em /tmp/g15.sock).
     readonly property var g15: ({
         interval_seconds: 5
+    })
+
+    // Fallen Pantera: precisa do pantera-pro-linux instalado (/usr/lib/pantera-pro-linux).
+    readonly property var pantera: ({
+        interval_seconds: 30,
+        max_dpi: 6400,
+        settings_command: ["pantera-gtk"]
     })
 
     readonly property var tray: ({

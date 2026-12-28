@@ -16,7 +16,8 @@ PanelWindow {
             controlCenter: controlCenterComponent,
             peripherals: peripheralsComponent,
             tray: trayComponent,
-            g15: g15Component
+            g15: g15Component,
+            pantera: panteraComponent
         })
 
     screen: modelData
@@ -71,6 +72,12 @@ PanelWindow {
         id: g15Component
 
         PowerControl {}
+    }
+
+    Component {
+        id: panteraComponent
+
+        MouseControl {}
     }
 
     Component {
