@@ -5,9 +5,14 @@ import Quickshell
 Singleton {
     readonly property var bar: ({
         height: 46,
-        left: ["quickStats"],
+        left: ["quickStats", "g15"],
         center: ["workspaces"],
         right: ["tray", "clock", "controlCenter"]
+    })
+
+    // Dell G15 Power Control: precisa do daemon do g15pc rodando (socket em /tmp/g15.sock).
+    readonly property var g15: ({
+        interval_seconds: 5
     })
 
     readonly property var tray: ({

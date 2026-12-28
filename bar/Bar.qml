@@ -15,7 +15,8 @@ PanelWindow {
             quickStats: quickStatsComponent,
             controlCenter: controlCenterComponent,
             peripherals: peripheralsComponent,
-            tray: trayComponent
+            tray: trayComponent,
+            g15: g15Component
         })
 
     screen: modelData
@@ -64,6 +65,12 @@ PanelWindow {
         id: trayComponent
 
         Tray {}
+    }
+
+    Component {
+        id: g15Component
+
+        PowerControl {}
     }
 
     Component {
