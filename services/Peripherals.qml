@@ -11,6 +11,8 @@ Singleton {
 
     readonly property var devices: variants.instances
 
+    readonly property bool anyConnected: devices.some(d => !d.disconnected)
+
     function refresh() {
         for (const device of variants.instances)
             device.refresh();

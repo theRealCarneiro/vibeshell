@@ -46,9 +46,25 @@ PopupWindow {
         }
     }
 
+    onVisibleChanged: {
+        if (visible)
+            grabDelay.restart();
+        else
+            grab.active = false;
+    }
+
+    // O Hyprland ignora o grab pedido antes de a janela estar mapeada.
+    Timer {
+        id: grabDelay
+
+        interval: 100
+        onTriggered: grab.active = root.visible
+    }
+
     HyprlandFocusGrab {
+        id: grab
+
         windows: [root]
-        active: root.visible
         onCleared: root.open = false
     }
 

@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import qs
 import qs.components
+import qs.services
 
 // Ícone do dispositivo + bateria + texto; clique roda a ação do dispositivo.
 Item {
@@ -11,7 +12,7 @@ Item {
 
     readonly property color tint: device.critical ? Theme.error : device.low ? Theme.warning : Theme.fg
 
-    visible: !(device.disconnected && Config.peripherals.hide_disconnected)
+    visible: !device.disconnected
     implicitWidth: row.implicitWidth
     implicitHeight: row.implicitHeight
 
@@ -39,7 +40,7 @@ Item {
             visible: text !== ""
             text: root.device.label
             color: root.tint
-            opacity: 0.9
+            font.pixelSize: 22
         }
     }
 
@@ -48,10 +49,14 @@ Item {
 
         anchors.fill: parent
         hoverEnabled: true
-        // Sem ação, o clique segue para o control center.
-        acceptedButtons: root.device.action ? Qt.LeftButton : Qt.NoButton
         cursorShape: root.device.action ? Qt.PointingHandCursor : Qt.ArrowCursor
-        onClicked: Quickshell.execDetached(root.device.action)
+        onClicked: {
+            if (!root.device.action)
+                return;
+            if (Popups.current)
+                Popups.current.open = false;
+            Quickshell.execDetached(root.device.action);
+        }
     }
 
     Tooltip {

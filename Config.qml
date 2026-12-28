@@ -44,7 +44,7 @@ Singleton {
 
     readonly property var peripherals: ({
         interval_seconds: 60,
-        hide_disconnected: true,
+        // Aparecem no control center, ao lado da bateria, só quando conectados.
         // command imprime uma linha JSON no formato custom do Waybar (text, alt, tooltip, class, percentage).
         // icon é um caractere da Cozette (tools/cozette-glyphs.py); action roda no clique.
         devices: [
@@ -57,7 +57,8 @@ Singleton {
             {
                 name: "Teclado",
                 icon: "\uf11c",
-                command: ["akko-battery", "--waybar"]
+                command: ["kbd-settings", "bar"],
+                action: ["kbd-settings", "gui"]
             }
         ]
     })

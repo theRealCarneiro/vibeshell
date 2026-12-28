@@ -91,6 +91,32 @@ BarModule {
                         }
                     }
 
+                    Rectangle {
+                        visible: Peripherals.anyConnected
+                        implicitWidth: peripheralsRow.implicitWidth + 26
+                        implicitHeight: batteryRow.implicitHeight + 18
+                        radius: height / 2
+                        color: Theme.alpha(Theme.fg, 0.05)
+
+                        Row {
+                            id: peripheralsRow
+
+                            anchors.centerIn: parent
+                            spacing: 14
+
+                            Repeater {
+                                model: Peripherals.devices
+
+                                PeripheralBattery {
+                                    required property var modelData
+
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    device: modelData
+                                }
+                            }
+                        }
+                    }
+
                     Item {
                         Layout.fillWidth: true
                     }

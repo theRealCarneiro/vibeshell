@@ -3,7 +3,7 @@ import QtQuick.Effects
 import Quickshell
 import qs
 
-// Dica que aparece abaixo da barra ao parar o mouse sobre um item.
+// Dica que aparece abaixo de um item ao parar o mouse sobre ele.
 PopupWindow {
     id: root
 
@@ -18,6 +18,7 @@ PopupWindow {
     anchor.rect.x: 0
     anchor.rect.y: 0
     anchor.rect.width: target.width
+    anchor.rect.height: target.height
     anchor.edges: Edges.Bottom
     anchor.gravity: Edges.Bottom
 
@@ -39,11 +40,7 @@ PopupWindow {
         id: delay
 
         interval: 500
-        onTriggered: {
-            // Sai abaixo da barra, não colado no item.
-            root.anchor.rect.height = Config.bar.height - root.target.mapToItem(null, 0, 0).y;
-            root.shown = true;
-        }
+        onTriggered: root.shown = true
     }
 
     Rectangle {
