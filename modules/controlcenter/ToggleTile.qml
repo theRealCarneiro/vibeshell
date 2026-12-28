@@ -105,7 +105,7 @@ Rectangle {
 
             StyledText {
                 anchors.centerIn: parent
-                text: root.expanded ? "⌄" : "›"
+                text: root.expanded ? Glyphs.chevronDown : Glyphs.chevronRight
                 color: root.textColor
             }
 

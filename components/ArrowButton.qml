@@ -16,7 +16,7 @@ Rectangle {
 
     StyledText {
         anchors.centerIn: parent
-        text: root.expanded ? "⌄" : "›"
+        text: root.expanded ? Glyphs.chevronDown : Glyphs.chevronRight
         font.pixelSize: 18
     }
 

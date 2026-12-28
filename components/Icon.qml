@@ -4,21 +4,41 @@ import Quickshell
 import Quickshell.Widgets
 import qs
 
-IconImage {
+// Desenha o caractere da Cozette quando existe em Glyphs.qml; senão, o ícone do tema.
+Item {
     id: root
 
     property string name
     property int size: 22
-    // O GTK pinta ícones "-symbolic" com a cor do texto; o Qt não.
     property color color: Theme.fg
 
-    implicitSize: size
-    source: name ? Quickshell.iconPath(name, true) : ""
+    readonly property string glyph: Glyphs.get(name)
 
-    layer.enabled: name.endsWith("-symbolic")
-    layer.effect: MultiEffect {
-        brightness: 1
-        colorization: 1
-        colorizationColor: root.color
+    implicitWidth: glyph ? label.implicitWidth : size
+    implicitHeight: glyph ? label.implicitHeight : size
+
+    StyledText {
+        id: label
+
+        anchors.centerIn: parent
+        visible: root.glyph !== ""
+        text: root.glyph
+        color: root.color
+        font.bold: false
+    }
+
+    IconImage {
+        anchors.fill: parent
+        visible: root.glyph === ""
+        implicitSize: root.size
+        source: root.glyph === "" && root.name ? Quickshell.iconPath(root.name, true) : ""
+
+        // O GTK pinta ícones "-symbolic" com a cor do texto; o Qt não.
+        layer.enabled: root.name.endsWith("-symbolic")
+        layer.effect: MultiEffect {
+            brightness: 1
+            colorization: 1
+            colorizationColor: root.color
+        }
     }
 }

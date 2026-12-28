@@ -27,7 +27,7 @@ Rectangle {
         StyledText {
             visible: root.glyph !== ""
             text: root.glyph
-            font.pixelSize: 18
+            font.pixelSize: 26
             Layout.preferredWidth: 28
         }
 

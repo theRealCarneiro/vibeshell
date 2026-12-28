@@ -18,19 +18,19 @@ Submenu {
     }
 
     QuickRow {
-        glyph: "\u{f05fc}"
+        glyph: "\u238b"
         title: "Log Out"
         onClicked: Hyprland.dispatch(Hyprland.usingLua ? "hl.dsp.exit()" : "exit")
     }
 
     QuickRow {
-        glyph: "\u{f0709}"
+        glyph: "\u21bb"
         title: "Restart"
         onClicked: run(["systemctl", "reboot"])
     }
 
     QuickRow {
-        glyph: "\uf011"
+        glyph: "\u23fb"
         title: "Power Off"
         onClicked: run(["systemctl", "poweroff"])
     }
