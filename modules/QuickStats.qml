@@ -24,11 +24,19 @@ BarModule {
         }
 
         StyledText {
+            id: valueText
+
             anchors.verticalCenter: parent.verticalCenter
-            width: Math.max(implicitWidth, 56)
-            horizontalAlignment: Text.AlignRight
+            width: Math.max(implicitWidth, widest.width)
             text: parent.value
             opacity: 0.9
+
+            TextMetrics {
+                id: widest
+
+                font: valueText.font
+                text: "100%"
+            }
         }
     }
 
@@ -37,7 +45,7 @@ BarModule {
 
     Row {
         anchors.verticalCenter: parent.verticalCenter
-        spacing: 12
+        spacing: 16
 
         Metric {
             iconName: "cpu-symbolic"
