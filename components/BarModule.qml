@@ -48,6 +48,7 @@ Item {
             leftMargin: 16
             rightMargin: 16
         }
+        z: 1
         opacity: root.clickable && root.hovered ? 0.75 : 1
     }
 

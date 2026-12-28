@@ -18,7 +18,7 @@ Singleton {
             return Glyphs.batteryCharging;
         if (percent < 15)
             return Glyphs.batteryCritical;
-        return Glyphs.batteryLevels[Math.min(9, Math.floor(percent / 10))];
+        return Glyphs.batteryLevel(percent);
     }
 
     readonly property string iconName: {

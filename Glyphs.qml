@@ -64,6 +64,10 @@ Singleton {
     readonly property string batteryCritical: "\u{f0083}"
     readonly property string batteryUnknown: "\u{f0091}"
 
+    function batteryLevel(percent: real): string {
+        return batteryLevels[Math.max(0, Math.min(9, Math.floor(percent / 10)))];
+    }
+
     readonly property string chevronRight: "\uf460"
     readonly property string chevronDown: "\uf47c"
 

@@ -42,6 +42,26 @@ Singleton {
         }
     })
 
+    readonly property var peripherals: ({
+        interval_seconds: 60,
+        hide_disconnected: true,
+        // command imprime uma linha JSON no formato custom do Waybar (text, alt, tooltip, class, percentage).
+        // icon é um caractere da Cozette (tools/cozette-glyphs.py); action roda no clique.
+        devices: [
+            {
+                name: "Mouse",
+                icon: "\u{1fbb0}",
+                command: ["pantera", "bar"],
+                action: ["pantera-gtk"]
+            },
+            {
+                name: "Teclado",
+                icon: "\uf11c",
+                command: ["akko-battery", "--waybar"]
+            }
+        ]
+    })
+
     readonly property var controlCenter: ({
         wifi: {
             settings_command: "nm-connection-editor"

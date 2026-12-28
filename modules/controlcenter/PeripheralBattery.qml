@@ -1,0 +1,62 @@
+import QtQuick
+import Quickshell
+import qs
+import qs.components
+
+// Ícone do dispositivo + bateria + texto; clique roda a ação do dispositivo.
+Item {
+    id: root
+
+    required property var device
+
+    readonly property color tint: device.critical ? Theme.error : device.low ? Theme.warning : Theme.fg
+
+    visible: !(device.disconnected && Config.peripherals.hide_disconnected)
+    implicitWidth: row.implicitWidth
+    implicitHeight: row.implicitHeight
+
+    Row {
+        id: row
+
+        anchors.verticalCenter: parent.verticalCenter
+        spacing: 4
+        opacity: root.device.offline ? 0.4 : (mouse.containsMouse && root.device.action ? 0.75 : 1)
+
+        Icon {
+            anchors.verticalCenter: parent.verticalCenter
+            glyph: root.device.icon
+            color: root.tint
+        }
+
+        Icon {
+            anchors.verticalCenter: parent.verticalCenter
+            glyph: root.device.batteryGlyph
+            color: root.tint
+        }
+
+        StyledText {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: text !== ""
+            text: root.device.label
+            color: root.tint
+            opacity: 0.9
+        }
+    }
+
+    MouseArea {
+        id: mouse
+
+        anchors.fill: parent
+        hoverEnabled: true
+        // Sem ação, o clique segue para o control center.
+        acceptedButtons: root.device.action ? Qt.LeftButton : Qt.NoButton
+        cursorShape: root.device.action ? Qt.PointingHandCursor : Qt.ArrowCursor
+        onClicked: Quickshell.execDetached(root.device.action)
+    }
+
+    Tooltip {
+        target: root
+        text: root.device.tooltip
+        hovered: mouse.containsMouse
+    }
+}

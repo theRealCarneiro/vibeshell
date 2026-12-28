@@ -10,6 +10,7 @@ Singleton {
     readonly property color selected: "#3281ea"
     readonly property color selectedFg: "#ffffff"
     readonly property color accent: "#3281ea"
+    readonly property color warning: "#fbc02d"
     readonly property color error: "#f44336"
     readonly property color border: Qt.rgba(0, 0, 0, 0.3)
 

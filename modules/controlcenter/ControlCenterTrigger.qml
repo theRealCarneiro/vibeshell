@@ -28,6 +28,17 @@ Row {
         opacity: parent.btPowered ? 1 : 0.4
     }
 
+    Repeater {
+        model: Peripherals.devices
+
+        PeripheralBattery {
+            required property var modelData
+
+            anchors.verticalCenter: parent.verticalCenter
+            device: modelData
+        }
+    }
+
     Row {
         anchors.verticalCenter: parent.verticalCenter
         spacing: 4
