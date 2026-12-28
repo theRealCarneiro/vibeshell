@@ -15,8 +15,7 @@ Singleton {
 
     // "Cozette" é bitmap (13/26px) e o Qt não escala; a versão vetorial respeita os tamanhos.
     readonly property string fontFamily: "CozetteVector"
-    // Múltiplos de 13 (tamanho nativo da Cozette) ficam nítidos; 26 = waybar.
-    readonly property int fontSize: 26
+    readonly property int fontSize: 30
     readonly property int radius: 12
 
     function alpha(c: color, a: real): color {

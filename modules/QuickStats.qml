@@ -21,6 +21,7 @@ BarModule {
         Icon {
             anchors.verticalCenter: parent.verticalCenter
             name: parent.iconName
+            size: 24
         }
 
         StyledText {
