@@ -5,14 +5,19 @@ import Quickshell
 Singleton {
     readonly property var bar: ({
         height: 46,
-        left: ["quickStats", "g15", "pantera"],
+        left: ["cpu", "memory", "gpu", "storage"],
         center: ["workspaces"],
-        right: ["tray", "clock", "controlCenter"]
+        right: ["devices", "tray", "clock", "controlCenter"]
     })
 
     // Dell G15 Power Control: precisa do daemon do g15pc rodando (socket em /tmp/g15.sock).
     readonly property var g15: ({
         interval_seconds: 5
+    })
+
+    // Havit H2015 Pro: precisa do havit-slop-control instalado.
+    readonly property var havit: ({
+        interval_seconds: 30
     })
 
     // Fallen Pantera: precisa do pantera-pro-linux instalado (/usr/lib/pantera-pro-linux).
@@ -72,9 +77,15 @@ Singleton {
         devices: [
             {
                 name: "Mouse",
-                icon: "\u{1fbb0}",
+                icon: "\u{1f439}\uFE0E",
                 command: ["pantera", "bar"],
                 action: ["pantera-gtk"]
+            },
+            {
+                name: "Fone",
+                icon: "\uf025",
+                command: ["havit", "bar"],
+                action: ["havit-gtk"]
             },
             {
                 name: "Teclado",
@@ -87,10 +98,13 @@ Singleton {
 
     readonly property var controlCenter: ({
         wifi: {
-            settings_command: "nm-connection-editor"
+            settings_command: "sh -c 'command -v nm-gtk >/dev/null && exec nm-gtk --connections; exec python3 /home/gabriel/.config/quickshell/vibeshell/scripts/nm_gtk.py --connections'"
         },
         bluetooth: {
             settings_command: "blueman-manager"
+        },
+        vpn: {
+            settings_command: "sh -c 'command -v nm-gtk >/dev/null && exec nm-gtk --connections; exec python3 /home/gabriel/.config/quickshell/vibeshell/scripts/nm_gtk.py --connections'"
         },
         audio: {
             settings_command: "pavucontrol -t 3"

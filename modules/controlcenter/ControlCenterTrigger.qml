@@ -17,9 +17,9 @@ Row {
 
     Icon {
         anchors.verticalCenter: parent.verticalCenter
-        name: Wifi.iconName
+        name: NetworkStatus.primaryType === "ethernet" ? "network-wired-symbolic" : Wifi.iconName
         size: 22
-        opacity: Wifi.enabled ? 1 : 0.4
+        opacity: NetworkStatus.networkingEnabled && (Wifi.enabled || NetworkStatus.wiredConnected) ? 1 : 0.4
     }
 
     Icon {
@@ -27,6 +27,14 @@ Row {
         name: parent.btPowered ? "bluetooth-active-symbolic" : "bluetooth-disabled-symbolic"
         size: 22
         opacity: parent.btPowered ? 1 : 0.4
+    }
+
+    Icon {
+        anchors.verticalCenter: parent.verticalCenter
+        visible: Vpn.profiles.length > 0
+        name: "vpn-symbolic"
+        size: 22
+        opacity: Vpn.connected ? 1 : 0.4
     }
 
     Repeater {
@@ -40,7 +48,10 @@ Row {
             device: modelData
             interactive: false
             fontSize: Theme.fontSize
-            visible: !device.disconnected && style !== "none" && (style !== "alerts" || device.low || device.critical || device.charging)
+            // Mouse e teclado já mostram a bateria na pílula "devices".
+            readonly property bool inDevices: [...Config.bar.left, ...Config.bar.center, ...Config.bar.right].includes("devices") && ["pantera", "kbd-settings", "havit"].includes(device.modelData.command[0])
+
+            visible: !inDevices && !device.disconnected && style !== "none" && (style !== "alerts" || device.low || device.critical || device.charging)
             showBattery: style === "full" || style === "alerts"
             showLabel: style !== "icons"
         }
@@ -57,10 +68,25 @@ Row {
             size: 22
         }
 
-        StyledText {
+        Item {
             anchors.verticalCenter: parent.verticalCenter
-            text: Battery.label
-            opacity: 0.9
+            width: Math.max(batteryLabel.implicitWidth, batteryWide.implicitWidth)
+            height: batteryLabel.implicitHeight
+
+            StyledText {
+                id: batteryLabel
+
+                anchors.centerIn: parent
+                text: Battery.label
+                opacity: 0.9
+            }
+
+            StyledText {
+                id: batteryWide
+
+                visible: false
+                text: "100%"
+            }
         }
     }
 }

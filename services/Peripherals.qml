@@ -13,6 +13,10 @@ Singleton {
 
     readonly property bool anyConnected: devices.some(d => !d.disconnected)
 
+    function forCommand(command: string): var {
+        return devices.find(d => d.modelData.command[0] === command) ?? null;
+    }
+
     function refresh() {
         for (const device of variants.instances)
             device.refresh();
@@ -87,7 +91,15 @@ Singleton {
             Process {
                 id: proc
 
-                command: device.modelData.command
+                command: {
+                    const cmd = device.modelData.command;
+                    if (cmd[0] === "kbd-settings")
+                        return ["python3", Quickshell.shellPath("scripts/keyboard.py"), "exec", ...cmd];
+                    // A porta serial do dongle só atende um cliente por vez.
+                    if (cmd[0] === "havit")
+                        return ["python3", Quickshell.shellPath("scripts/havit.py"), "bar"];
+                    return cmd;
+                }
                 stdout: StdioCollector {}
                 onStarted: device.started = true
                 onRunningChanged: {

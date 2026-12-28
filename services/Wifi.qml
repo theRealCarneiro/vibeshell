@@ -13,17 +13,26 @@ Singleton {
     readonly property var active: networks.find(n => n.connected) ?? null
     readonly property bool connecting: networks.some(n => n.state === ConnectionState.Connecting)
 
-    // Uma entrada por SSID (a mais forte), rede conectada primeiro.
+    // Uma entrada por SSID (a mais forte). Rede sem nome entra como oculta.
     readonly property var sortedNetworks: {
         const bySsid = new Map();
+        const hidden = [];
         for (const n of networks) {
-            if (!n.name)
+            if (!n.name) {
+                hidden.push(n);
                 continue;
+            }
             const existing = bySsid.get(n.name);
             if (!existing || n.connected || (!existing.connected && n.signalStrength > existing.signalStrength))
                 bySsid.set(n.name, n);
         }
-        return [...bySsid.values()].sort((a, b) => (b.connected - a.connected) || (b.signalStrength - a.signalStrength));
+        const named = [...bySsid.values()];
+        hidden.sort((a, b) => (b.connected - a.connected) || (b.signalStrength - a.signalStrength));
+        return named.concat(hidden).sort((a, b) => (b.connected - a.connected) || (b.signalStrength - a.signalStrength));
+    }
+
+    function displayName(network): string {
+        return network && network.name ? network.name : "Rede oculta";
     }
 
     readonly property string iconName: {
@@ -50,6 +59,18 @@ Singleton {
 
     function requiresPassword(network): bool {
         return network.security !== WifiSecurityType.Open && network.security !== WifiSecurityType.Owe;
+    }
+
+    function requiresEnterprise(network): bool {
+        return network.security === WifiSecurityType.WpaEap || network.security === WifiSecurityType.Wpa2Eap || network.security === WifiSecurityType.Wpa3SuiteB192;
+    }
+
+    function securityLabel(network): string {
+        if (requiresEnterprise(network))
+            return "empresa";
+        if (requiresPassword(network))
+            return "senha";
+        return "aberta";
     }
 
     function toggle() {

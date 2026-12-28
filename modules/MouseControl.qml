@@ -6,7 +6,7 @@ import qs
 import qs.components
 import qs.services
 
-// Fallen Pantera: DPI na barra; DPI, polling, sensor e LED no popup.
+// Fallen Pantera: bateria na barra; DPI, polling, sensor e LED no popup.
 BarModule {
     id: root
 
@@ -17,20 +17,38 @@ BarModule {
     clickable: true
     onClicked: popup.toggle()
 
+    readonly property real barReservedWidth: Pantera.online ? mouseTrigger.implicitWidth - mouseBattery.implicitWidth + Math.max(mouseBattery.implicitWidth, mouseBatteryWide.implicitWidth) : mouseTrigger.implicitWidth
+
     Row {
+        id: mouseTrigger
+
+        readonly property color tint: !Pantera.online || Pantera.charging ? Theme.fg : Pantera.battery <= 10 ? Theme.error : Pantera.battery <= 20 ? Theme.warning : Theme.fg
+
         anchors.verticalCenter: parent.verticalCenter
         spacing: 6
         opacity: Pantera.online ? 1 : 0.4
 
         Icon {
             anchors.verticalCenter: parent.verticalCenter
-            glyph: "\u{1fbb0}"
+            glyph: "\u{1f439}\uFE0E"
+            color: mouseTrigger.tint
         }
 
         StyledText {
+            id: mouseBattery
+
             anchors.verticalCenter: parent.verticalCenter
-            text: Pantera.loaded ? String(Pantera.currentDpi) : `${Pantera.battery}%`
+            visible: Pantera.online
+            text: `${Pantera.battery}%`
+            color: mouseTrigger.tint
             opacity: 0.9
+        }
+
+        StyledText {
+            id: mouseBatteryWide
+
+            visible: false
+            text: "100%"
         }
     }
 
@@ -63,7 +81,7 @@ BarModule {
                     Layout.fillWidth: true
 
                     StyledText {
-                        text: "\u{1fbb0}"
+                        text: "\u{1f439}\uFE0E"
                         font.pixelSize: 52
                     }
 

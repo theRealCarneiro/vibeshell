@@ -1,0 +1,14 @@
+pkgbase = vibeshell-network
+	pkgdesc = Janela GTK das conexões do NetworkManager (Wi-Fi, cabo e VPN)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/theRealCarneiro/vibeshell
+	arch = any
+	license = custom
+	depends = python
+	depends = python-gobject
+	depends = gtk4
+	depends = libadwaita
+	depends = networkmanager
+
+pkgname = vibeshell-network

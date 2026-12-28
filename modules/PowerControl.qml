@@ -4,30 +4,24 @@ import qs
 import qs.components
 import qs.services
 
-// Dell G15: modo de energia e temperatura na barra; modos, G-Mode e ventoinhas no popup.
+// Dell G15: modo de energia na barra; modos, G-Mode e ventoinhas no popup.
 BarModule {
     id: root
 
     readonly property string activeMode: G15.pendingMode || G15.mode
 
-    visible: G15.available
     clickable: true
     onClicked: popup.toggle()
 
     Row {
         anchors.verticalCenter: parent.verticalCenter
         spacing: 6
+        opacity: G15.available ? 1 : 0.4
 
         Icon {
             anchors.verticalCenter: parent.verticalCenter
-            glyph: G15.current?.glyph ?? "?"
-            color: G15.gMode ? Theme.accent : Theme.fg
-        }
-
-        StyledText {
-            anchors.verticalCenter: parent.verticalCenter
-            text: G15.cpuTemp !== null ? `${G15.cpuTemp}°` : "…"
-            opacity: 0.9
+            glyph: G15.available ? (G15.current?.glyph ?? "?") : "\uf0e4"
+            color: G15.available && G15.gMode ? Theme.accent : Theme.fg
         }
     }
 
@@ -40,6 +34,15 @@ BarModule {
         ColumnLayout {
             width: 420
             spacing: 10
+
+            StyledText {
+                visible: !G15.available
+                text: "O serviço do G15 não responde.\nReinicie com:\nsudo systemctl restart g15-power-controller"
+                color: Theme.warning
+                font.pixelSize: 16
+                wrapMode: Text.WordWrap
+                Layout.fillWidth: true
+            }
 
             // G-Mode em destaque: é o atalho mais usado (tecla G do teclado também alterna).
             Rectangle {

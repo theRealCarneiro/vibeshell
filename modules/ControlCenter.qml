@@ -34,11 +34,14 @@ BarModule {
         onOpenChanged: {
             if (open) {
                 Brightness.refresh();
+                Vpn.refresh();
+                NetworkStatus.refresh();
             } else {
                 panel.powerOpen = false;
                 panel.audioOpen = false;
                 panel.inputOpen = false;
                 panel.connectivity = "";
+                Vpn.refresh();
             }
         }
 
@@ -165,17 +168,44 @@ BarModule {
 
             BrightnessSection {}
 
+            ToggleTile {
+                visible: Vpn.profiles.length > 0
+                iconName: "vpn-symbolic"
+                title: "VPN"
+                subtitle: Vpn.error !== "" ? Vpn.error : Vpn.summary
+                active: Vpn.connected
+                expanded: panel.connectivity === "vpn"
+                Layout.fillWidth: true
+                onToggled: {
+                    if (Vpn.profiles.length === 1 || Vpn.active.length === 1)
+                        Vpn.togglePrimary();
+                    else
+                        panel.toggleConnectivity("vpn");
+                }
+                onExpandClicked: panel.toggleConnectivity("vpn")
+            }
+
             RowLayout {
                 spacing: 8
                 uniformCellSizes: true
                 Layout.fillWidth: true
 
                 ToggleTile {
-                    iconName: Wifi.iconName
-                    title: Wifi.device ? "Wi-Fi" : "Wi-Fi indisponível"
+                    iconName: NetworkStatus.primaryType === "ethernet" ? "network-wired-symbolic" : Wifi.iconName
+                    title: NetworkStatus.primaryType === "ethernet" ? "Cabo" : (Wifi.device ? "Wi-Fi" : "Rede")
                     subtitle: {
+                        if (!NetworkStatus.networkingEnabled)
+                            return "Rede desligada";
+                        if (NetworkStatus.hotspot)
+                            return "Ponto de acesso";
+                        if (NetworkStatus.portal)
+                            return "Portal · " + (NetworkStatus.primary || "login");
+                        if (NetworkStatus.limited && NetworkStatus.primary !== "")
+                            return "Sem internet · " + NetworkStatus.primary;
+                        if (NetworkStatus.primaryType === "ethernet")
+                            return NetworkStatus.primary || "Cabo conectado";
                         if (!Wifi.device)
-                            return "Sem dispositivo";
+                            return NetworkStatus.wiredPresent ? "Sem cabo" : "Sem dispositivo";
                         if (!Wifi.enabled)
                             return "Toque para ligar";
                         if (Wifi.connecting)
@@ -186,10 +216,15 @@ BarModule {
                             return "Buscando redes…";
                         return "Sem rede ativa";
                     }
-                    active: Wifi.device !== null && Wifi.enabled
+                    active: NetworkStatus.networkingEnabled && ((Wifi.device !== null && Wifi.enabled) || NetworkStatus.wiredConnected)
                     expanded: panel.connectivity === "wifi"
                     Layout.fillWidth: true
-                    onToggled: Wifi.toggle()
+                    onToggled: {
+                        if (!NetworkStatus.networkingEnabled)
+                            NetworkStatus.setNetworking(true);
+                        else
+                            Wifi.toggle();
+                    }
                     onExpandClicked: panel.toggleConnectivity("wifi")
                 }
 
@@ -224,6 +259,11 @@ BarModule {
             BluetoothMenu {
                 visible: panel.connectivity === "bluetooth"
                 settingsCommand: root.cfg.bluetooth?.settings_command ?? ""
+            }
+
+            VpnMenu {
+                visible: panel.connectivity === "vpn"
+                settingsCommand: root.cfg.vpn?.settings_command ?? ""
             }
         }
     }

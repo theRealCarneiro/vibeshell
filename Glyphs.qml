@@ -10,13 +10,16 @@ Singleton {
             "system-shutdown-symbolic": "\u23fb",
             "package-x-generic-symbolic": "\uf187",
             "cpu-symbolic": "\uf2db",
+            "gpu-symbolic": "\u{1f5b3}",
             "memory-symbolic": "\u25a4",
             "media-flash-symbolic": "\u21c4",
             "drive-removable-media-symbolic": "\uf1c0",
-            "drive-harddisk-symbolic": "\u{1f5ab}",
+            "drive-harddisk-symbolic": "\uf0a0",
+            "vpn-symbolic": "\uf023",
             "network-transmit-receive-symbolic": "\u21c5",
 
             // rede
+            "network-wired-symbolic": "\uf6ff",
             "network-wireless-symbolic": "\uf1eb",
             "network-wireless-disabled-symbolic": "\uf1eb",
             "network-wireless-acquiring-symbolic": "\uf1eb",

@@ -12,12 +12,18 @@ PanelWindow {
     readonly property var registry: ({
             workspaces: workspacesComponent,
             clock: clockComponent,
-            quickStats: quickStatsComponent,
+            cpu: cpuComponent,
+            memory: memoryComponent,
+            gpu: gpuComponent,
             controlCenter: controlCenterComponent,
             peripherals: peripheralsComponent,
             tray: trayComponent,
             g15: g15Component,
-            pantera: panteraComponent
+            pantera: panteraComponent,
+            keyboard: keyboardComponent,
+            devices: devicesComponent,
+            havit: havitComponent,
+            storage: storageComponent
         })
 
     screen: modelData
@@ -45,9 +51,21 @@ PanelWindow {
     }
 
     Component {
-        id: quickStatsComponent
+        id: cpuComponent
 
-        QuickStats {}
+        CpuStats {}
+    }
+
+    Component {
+        id: memoryComponent
+
+        MemoryStats {}
+    }
+
+    Component {
+        id: gpuComponent
+
+        GpuStats {}
     }
 
     Component {
@@ -78,6 +96,30 @@ PanelWindow {
         id: panteraComponent
 
         MouseControl {}
+    }
+
+    Component {
+        id: keyboardComponent
+
+        KeyboardControl {}
+    }
+
+    Component {
+        id: devicesComponent
+
+        DeviceControls {}
+    }
+
+    Component {
+        id: havitComponent
+
+        HeadphoneControl {}
+    }
+
+    Component {
+        id: storageComponent
+
+        Storage {}
     }
 
     Component {

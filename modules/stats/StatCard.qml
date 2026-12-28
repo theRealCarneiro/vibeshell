@@ -1,11 +1,13 @@
 import QtQuick
 import QtQuick.Layouts
+import qs
 import qs.components
 
 Card {
     id: root
 
     property string iconName
+    property string glyph: ""
     property string title
     property var lines: []
 
@@ -17,6 +19,7 @@ Card {
 
         Icon {
             name: root.iconName
+            glyph: root.glyph !== "" ? root.glyph : Glyphs.get(root.iconName)
             size: 28
         }
 

@@ -1,0 +1,34 @@
+# Built from this repository's working tree, no commit or download needed. Use it from
+# here (packaging/arch/build.sh, or makepkg), or from another directory that has
+# symlinks to this PKGBUILD and .SRCINFO (paru's [local-pkgbuilds]); the repository is
+# found through the PKGBUILD's link. After changing the code,
+# `paru -S --rebuild vibeshell-network` builds again.
+pkgname=vibeshell-network
+pkgver=0.1.0  # = __version__ in scripts/nm_gtk.py (build.sh syncs it)
+pkgrel=1
+pkgdesc="Janela GTK das conexões do NetworkManager (Wi-Fi, cabo e VPN)"
+arch=('any')
+url="https://github.com/theRealCarneiro/vibeshell"
+license=('custom')
+depends=(
+  'python'
+  'python-gobject'
+  'gtk4'
+  'libadwaita'
+  'networkmanager'
+)
+_repo() { (cd "$(dirname "$(readlink -f "$startdir/PKGBUILD")")/../.." && pwd); }
+prepare() {
+  local repo; repo=$(_repo)
+  rm -rf "$srcdir/$pkgname"
+  mkdir -p "$srcdir/$pkgname"
+  cp -a "$repo/Makefile" "$repo/scripts" "$repo/data" "$srcdir/$pkgname/"
+}
+check() {
+  cd "$pkgname"
+  python -m py_compile scripts/nm_gtk.py
+}
+package() {
+  cd "$pkgname"
+  make install DESTDIR="$pkgdir" PREFIX=/usr
+}

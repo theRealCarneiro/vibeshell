@@ -8,11 +8,14 @@ Item {
 
     default property alias content: content.data
     property bool clickable: false
+    // Dentro de outra pílula: sem fundo próprio e sem padding.
+    property bool embedded: false
+    property int padH: 16
     readonly property bool hovered: mouse.containsMouse
 
     signal clicked
 
-    implicitWidth: content.childrenRect.width + 32 + 6
+    implicitWidth: content.childrenRect.width + (embedded ? 0 : padH * 2 + 6)
     implicitHeight: Config.bar.height
 
     Rectangle {
@@ -20,11 +23,12 @@ Item {
 
         anchors {
             fill: parent
-            topMargin: 4
-            bottomMargin: 4
-            leftMargin: 3
-            rightMargin: 3
+            topMargin: root.embedded ? 0 : 4
+            bottomMargin: root.embedded ? 0 : 4
+            leftMargin: root.embedded ? 0 : 3
+            rightMargin: root.embedded ? 0 : 3
         }
+        visible: !root.embedded
         radius: Theme.radius
         color: Theme.base
         border.color: Theme.border
@@ -45,8 +49,8 @@ Item {
 
         anchors {
             fill: pill
-            leftMargin: 16
-            rightMargin: 16
+            leftMargin: root.embedded ? 0 : root.padH
+            rightMargin: root.embedded ? 0 : root.padH
         }
         opacity: root.clickable && root.hovered ? 0.75 : 1
     }

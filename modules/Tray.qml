@@ -13,8 +13,12 @@ BarModule {
     readonly property var cfg: Config.tray
 
     visible: SystemTray.items.values.some(item => item.status !== Status.Passive)
+    // Sem ícone o módulo some e não deixa vão na barra.
+    implicitWidth: visible ? icons.implicitWidth + padH * 2 + 6 : 0
 
     Row {
+        id: icons
+
         anchors.verticalCenter: parent.verticalCenter
         spacing: root.cfg.spacing
 

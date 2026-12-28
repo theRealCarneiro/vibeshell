@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Rede
+GenericName=Conexões do NetworkManager
+Comment=Edita Wi-Fi, cabo e VPN salvos no NetworkManager
+Exec=nm-gtk
+Icon=network-wireless
+Terminal=false
+Categories=Settings;Network;
+Keywords=wifi;rede;vpn;networkmanager;
+StartupNotify=true
