@@ -4,7 +4,7 @@ import Quickshell
 
 Singleton {
     readonly property var bar: ({
-        height: 42,
+        height: 46,
         left: [],
         center: ["workspaces"],
         right: ["clock", "quickStats", "controlCenter"]

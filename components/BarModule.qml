@@ -12,7 +12,7 @@ Item {
 
     signal clicked
 
-    implicitWidth: content.childrenRect.width + 20 + 6
+    implicitWidth: content.childrenRect.width + 32 + 6
     implicitHeight: Config.bar.height
 
     Rectangle {
@@ -45,8 +45,8 @@ Item {
 
         anchors {
             fill: pill
-            leftMargin: 10
-            rightMargin: 10
+            leftMargin: 16
+            rightMargin: 16
         }
         opacity: root.clickable && root.hovered ? 0.75 : 1
     }
