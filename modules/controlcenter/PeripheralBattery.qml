@@ -12,6 +12,8 @@ Item {
     // Na barra o clique é do módulo (abre o control center).
     property bool interactive: true
     property int fontSize: 22
+    property bool showBattery: true
+    property bool showLabel: true
 
     readonly property color tint: device.critical ? Theme.error : device.low ? Theme.warning : Theme.fg
 
@@ -34,13 +36,14 @@ Item {
 
         Icon {
             anchors.verticalCenter: parent.verticalCenter
+            visible: root.showBattery
             glyph: root.device.batteryGlyph
             color: root.tint
         }
 
         StyledText {
             anchors.verticalCenter: parent.verticalCenter
-            visible: text !== ""
+            visible: root.showLabel && text !== ""
             text: root.device.label
             color: root.tint
             font.pixelSize: root.fontSize

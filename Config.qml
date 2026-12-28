@@ -44,7 +44,12 @@ Singleton {
 
     readonly property var peripherals: ({
         interval_seconds: 60,
-        // Aparecem no control center, ao lado da bateria, só quando conectados.
+        // Na pílula do control center: "full" (ícone, bateria e %), "compact" (ícone e %), "icons" (só o ícone),
+        // "alerts" (só com bateria baixa ou carregando) ou "none". O módulo "peripherals" da barra
+        // é uma pílula separada, no estilo de pill_style ("full" ou "compact").
+        trigger_style: "compact",
+        pill_style: "full",
+        // No popup do control center aparecem sempre, ao lado da bateria, quando conectados.
         // command imprime uma linha JSON no formato custom do Waybar (text, alt, tooltip, class, percentage).
         // icon é um caractere da Cozette (tools/cozette-glyphs.py); action roda no clique.
         devices: [

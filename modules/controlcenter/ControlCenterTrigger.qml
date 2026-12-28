@@ -34,11 +34,15 @@ Row {
 
         PeripheralBattery {
             required property var modelData
+            readonly property string style: Config.peripherals.trigger_style ?? "full"
 
             anchors.verticalCenter: parent.verticalCenter
             device: modelData
             interactive: false
             fontSize: Theme.fontSize
+            visible: !device.disconnected && style !== "none" && (style !== "alerts" || device.low || device.critical || device.charging)
+            showBattery: style === "full" || style === "alerts"
+            showLabel: style !== "icons"
         }
     }
 

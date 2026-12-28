@@ -13,7 +13,8 @@ PanelWindow {
             workspaces: workspacesComponent,
             clock: clockComponent,
             quickStats: quickStatsComponent,
-            controlCenter: controlCenterComponent
+            controlCenter: controlCenterComponent,
+            peripherals: peripheralsComponent
         })
 
     screen: modelData
@@ -50,6 +51,12 @@ PanelWindow {
         id: controlCenterComponent
 
         ControlCenter {}
+    }
+
+    Component {
+        id: peripheralsComponent
+
+        PeripheralBatteries {}
     }
 
     Component {
