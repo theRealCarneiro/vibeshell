@@ -69,6 +69,7 @@ Singleton {
     }
 
     readonly property string chevronRight: "\uf460"
+    readonly property string chevronLeft: "\uf053"
     readonly property string chevronDown: "\uf47c"
 
     function get(name: string): string {

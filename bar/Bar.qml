@@ -14,7 +14,8 @@ PanelWindow {
             clock: clockComponent,
             quickStats: quickStatsComponent,
             controlCenter: controlCenterComponent,
-            peripherals: peripheralsComponent
+            peripherals: peripheralsComponent,
+            tray: trayComponent
         })
 
     screen: modelData
@@ -57,6 +58,12 @@ PanelWindow {
         id: peripheralsComponent
 
         PeripheralBatteries {}
+    }
+
+    Component {
+        id: trayComponent
+
+        Tray {}
     }
 
     Component {

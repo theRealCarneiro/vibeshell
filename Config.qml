@@ -7,7 +7,12 @@ Singleton {
         height: 46,
         left: ["quickStats"],
         center: ["workspaces"],
-        right: ["clock", "controlCenter"]
+        right: ["tray", "clock", "controlCenter"]
+    })
+
+    readonly property var tray: ({
+        icon_size: 26,
+        spacing: 10
     })
 
     readonly property var workspaces: ({
